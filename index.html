@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="پارسامنش - تهیه کننده و فروشنده کاشی و سرامیک مشهد">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>پارسامنش | بازرگانی کاشی و سرامیک</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f1e 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(192,192,192,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Animated dots background */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle, rgba(192,192,192,0.08) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+            animation: drift 20s linear infinite;
+        }
+        
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            padding: 50px 0 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-wrapper {
+            margin-bottom: 25px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        .logo {
+            max-width: 160px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .header-title {
+            margin-bottom: 8px;
+        }
+        
+        .header-title h1 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #d0d0d0 50%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+        }
+        
+        .header-subtitle {
+            font-size: 14px;
+            color: #888;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== CONTENT SECTIONS ===== */
+        .section {
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            border: 1px solid rgba(192,192,192,0.15);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 100%);
+            border-color: rgba(192,192,192,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .icon {
+            font-size: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ===== INFO CARDS ===== */
+        .contact-info {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(192,192,192,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-item:hover {
+            padding-left: 8px;
+            padding-right: -8px;
+        }
+        
+        .contact-label {
+            font-size: 13px;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .contact-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .phone-number {
+            background: rgba(192,192,192,0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* ===== HOURS CARD ===== */
+        .hours-list {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .hour-block {
+            background: rgba(255,255,255,0.03);
+            padding: 12px 16px;
+            border-radius: 10px;
+            border-left: 3px solid rgba(192,192,192,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .hour-block:hover {
+            background: rgba(255,255,255,0.06);
+            border-left-color: rgba(192,192,192,0.6);
+        }
+        
+        .hour-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .hour-time {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* ===== MAP ===== */
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(192,192,192,0.15);
+            aspect-ratio: 16/9;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ===== BUTTONS SECTION ===== */
+        .buttons-section {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(192,192,192,0.25);
+            grid-column: 1 / -1;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3a3a4e 0%, #2a2a3e 100%);
+            border-color: rgba(192,192,192,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: #e0e0e0;
+            border: 1.5px solid rgba(192,192,192,0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.14);
+            border-color: rgba(192,192,192,0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        /* ===== SOCIAL SECTION ===== */
+        .social-section {
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .social-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid rgba(192,192,192,0.15);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #d0d0d0;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+        }
+        
+        .social-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .social-btn:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(192,192,192,0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        
+        .social-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .social-icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+        
+        .social-label {
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 0 50px;
+            border-top: 1px solid rgba(192,192,192,0.1);
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        
+        .footer-text {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+        
+        .footer-divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(192,192,192,0.3), transparent);
+            margin: 16px auto;
+        }
+        
+        .footer-year {
+            font-size: 11px;
+            color: #555;
+            letter-spacing: 1px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 540px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .header {
+                padding: 40px 0 30px;
+            }
+            
+            .header-title h1 {
+                font-size: 36px;
+            }
+            
+            .logo {
+                max-width: 140px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .header-title h1 {
+                font-size: 32px;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-wrapper">
+                <img src="assets/logo.png" alt="پارسامنش" class="logo">
+            </div>
+            <div class="header-title">
+                <h1>پارسامنش</h1>
+            </div>
+            <p class="header-subtitle">بازرگانی کاشی و سرامیک</p>
+        </div>
+        
+        <!-- CONTACT INFO CARD -->
+        <div class="section">
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">📍</span>
+                    اطلاعات تماس
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">شماره تماس</span>
+                        <span class="contact-value phone-number">09152008513</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">مسئول فروش</span>
+                        <span class="contact-value">رضا ضیاچمنی</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">آدرس</span>
+                        <span class="contact-value">بلوار قرنی، مشهد</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">مختصات</span>
+                        <span class="contact-value" style="font-size: 13px; font-family: monospace;">36.3148°N 59.5880°E</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HOURS CARD -->
+        <div class="section">
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">🕐</span>
+                    ساعات کاری
+                </div>
+                <div class="hours-list">
+                    <div class="hour-block">
+                        <div class="hour-label">صبح</div>
+                        <div class="hour-time">۹:۰۰ — ۱۴:۰۰</div>
+                    </div>
+                    <div class="hour-block">
+                        <div class="hour-label">عصر</div>
+                        <div class="hour-time">۱۷:۰۰ — ۲۱:۰۰</div>
+                    </div>
+                    <div class="hour-block" style="border-left-color: rgba(100, 150, 100, 0.5); background: rgba(100, 150, 100, 0.03);">
+                        <div class="hour-label">روزهای کاری</div>
+                        <div class="hour-time" style="color: #c0e0c0;">شنبه تا پنج‌شنبه</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MAP -->
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3217.8942627659316!2d59.588028!3d36.314806!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2zMzbeIDE4JzUzLjMiTiA1OeKAoiAzNScxNi45IkU!5e0!3m2!1sfa!2s!4v1702562000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        
+        <!-- ACTION BUTTONS -->
+        <div class="buttons-section">
+            <a href="tel:09152008513" class="btn btn-primary">
+                <span class="icon">☎️</span>
+                <span>تماس مستقیم</span>
+            </a>
+            <div class="button-grid">
+                <a href="https://maps.google.com/?q=36.314806,59.588028" target="_blank" class="btn btn-secondary">
+                    <span class="icon">🗺️</span>
+                    <span>Google Maps</span>
+                </a>
+                <a href="https://neshan.org/?lat=36.314806&lng=59.588028&z=16" target="_blank" class="btn btn-secondary">
+                    <span class="icon">📍</span>
+                    <span>نشان</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- SOCIAL SECTION -->
+        <div class="section social-section">
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">📱</span>
+                    ما را دنبال کنید
+                </div>
+                <div class="social-grid">
+                    <a href="https://wa.me/989152008513" target="_blank" class="social-btn">
+                        <span class="social-icon">💬</span>
+                        <span class="social-label">WhatsApp</span>
+                    </a>
+                    <a href="https://instagram.com/parsamanesh.tr" target="_blank" class="social-btn">
+                        <span class="social-icon">📷</span>
+                        <span class="social-label">Instagram</span>
+                    </a>
+                    <a href="https://t.me/+989152008513" target="_blank" class="social-btn">
+                        <span class="social-icon">✈️</span>
+                        <span class="social-label">Telegram</span>
+                    </a>
+                    <a href="rubika://contact?id=09152008513" class="social-btn">
+                        <span class="social-icon">🔴</span>
+                        <span class="social-label">Rubika</span>
+                    </a>
+                    <a href="eitaa://contact?id=09152008513" class="social-btn">
+                        <span class="social-icon">📨</span>
+                        <span class="social-label">ایتا</span>
+                    </a>
+                    <a href="tel:09152008513" class="social-btn">
+                        <span class="social-icon">📞</span>
+                        <span class="social-label">تماس</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p class="footer-text">© ۱۴۰۵ — بازرگانی پارسامنش</p>
+            <div class="footer-divider"></div>
+            <p class="footer-year">تمامی حقوق محفوظ است</p>
+        </div>
+    </div>
+</body>
+</html>
